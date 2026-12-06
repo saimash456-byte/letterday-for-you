@@ -9,663 +9,507 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  background:radial-gradient(ellipse at top,#713747 0%,#3b1424 55%,#190912 100%);
+  color:#fff1e8;
+  font-family:'Cormorant Garamond',serif;
 }
-
-body {
-    min-height: 100vh;
-    overflow-x: hidden;
-    background:
-        radial-gradient(circle at top, #682c3b, #260b18 75%);
-    color: #fff4e9;
-    font-family: 'Cormorant Garamond', serif;
-    text-align: center;
+.page{
+  min-height:100vh;
+  padding:38px 14px 70px;
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
 }
-
-.page {
-    min-height: 100vh;
-    padding: 45px 15px 70px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(42px,8vw,72px);
+  color:#ffe3d6;
+  text-shadow:0 5px 20px #0008;
 }
-
-.heading {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(38px, 7vw, 65px);
-    color: #ffe1d2;
-    text-shadow: 0 3px 15px #0008;
-    margin-bottom: 8px;
+.eyebrow{
+  margin-top:8px;
+  font-size:12px;
+  letter-spacing:4px;
+  color:#e9b9a9;
 }
-
-.subheading {
-    font-size: 13px;
-    letter-spacing: 5px;
-    color: #e8b8a8;
-    margin-bottom: 45px;
+.intro{
+  max-width:470px;
+  margin:20px auto 45px;
+  color:#f4d9ce;
+  font-size:18px;
+  line-height:1.5;
 }
-
-.instruction {
-    margin-top: 30px;
-    color: #ffe2d5;
-    font-size: 18px;
-    animation: pulse 1.8s infinite;
+.stage{
+  width:min(92vw,570px);
+  position:relative;
+  margin-top:30px;
+  perspective:1200px;
 }
-
-@keyframes pulse {
-    50% { opacity: .45; }
+.paper{
+  position:relative;
+  height:112px;
+  overflow:hidden;
+  border-radius:8px;
+  color:#503324;
+  text-align:left;
+  background:linear-gradient(110deg,#c9a16c,#f9e9c7 18%,#f2dfb8 78%,#c69b62);
+  box-shadow:0 22px 55px #0009,inset 0 0 35px #9b714533;
+  transition:height 2.8s cubic-bezier(.18,.72,.22,1);
 }
-
-/* LETTER */
-
-.letter-container {
-    position: relative;
-    width: min(90vw, 540px);
-    margin-top: 20px;
-    perspective: 1000px;
+.paper:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+   radial-gradient(ellipse at 5% 10%,#80552c33,transparent 35%),
+   radial-gradient(ellipse at 95% 90%,#80552c33,transparent 35%);
 }
-
-.paper {
-    position: relative;
-    width: 100%;
-    height: 110px;
-    overflow: hidden;
-    border-radius: 8px;
-    background:
-        linear-gradient(100deg, #d6b47c, #f9e8c4 20%, #f2ddb0 80%, #c9a36e);
-    box-shadow:
-        0 15px 40px #0008,
-        inset 0 0 25px #9b7044;
-    transition: height 2.5s cubic-bezier(.2,.7,.2,1);
+.stage.open .paper{height:3500px}
+.paper-edge{
+  position:absolute;
+  z-index:4;
+  left:0;
+  width:100%;
+  height:20px;
+  border-radius:50%;
+  background:linear-gradient(#b88c57,#f0d9ad,#b88c57);
 }
-
-.paper::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-        radial-gradient(ellipse at 10% 15%, #9b754433, transparent 35%),
-        radial-gradient(ellipse at 90% 85%, #8d623344, transparent 40%);
-    z-index: 1;
+.paper-edge.top{top:-10px}
+.paper-edge.bottom{bottom:-10px}
+.paper-inner{
+  position:relative;
+  z-index:2;
+  padding:48px clamp(20px,6vw,43px) 45px;
+  opacity:0;
+  transition:opacity 1.2s ease 1.4s;
 }
-
-.paper-top,
-.paper-bottom {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 22px;
-    background: linear-gradient(#b68d58, #ead3a6, #c49b65);
-    border-radius: 50%;
-    z-index: 4;
+.stage.open .paper-inner{opacity:1}
+.letter-heading{
+  text-align:center;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(37px,7vw,52px);
+  color:#823d48;
+  margin-bottom:25px;
 }
-
-.paper-top {
-    top: -11px;
+.date-line{
+  text-align:center;
+  font-size:13px;
+  letter-spacing:2px;
+  color:#916c4e;
+  margin-bottom:28px;
 }
-
-.paper-bottom {
-    bottom: -11px;
+#letterBody{
+  font-size:clamp(18px,4vw,21px);
+  line-height:1.85;
+  white-space:pre-wrap;
 }
-
-.letter-content {
-    position: relative;
-    padding: 55px 35px 40px;
-    text-align: left;
-    color: #4a3023;
-    z-index: 2;
-    opacity: 0;
-    transition: opacity 1.5s ease 1.5s;
+.paragraph{margin-bottom:25px}
+.mini-heading{
+  text-align:center;
+  font-family:'Great Vibes',cursive;
+  font-size:38px;
+  color:#873d4b;
+  margin:35px 0 18px;
 }
-
-.letter-title {
-    font-family: 'Great Vibes', cursive;
-    font-size: 42px;
-    text-align: center;
-    color: #793b42;
-    margin-bottom: 25px;
+.mini-messages{
+  display:grid;
+  gap:13px;
+  margin:20px 0 35px;
 }
-
-#letterText {
-    font-size: 20px;
-    line-height: 1.8;
-    white-space: pre-wrap;
+.mini-note{
+  opacity:0;
+  transform:translateY(15px);
+  padding:15px 18px;
+  border:1px solid #b88d623f;
+  border-radius:8px;
+  background:#fff7e8a8;
+  box-shadow:0 4px 12px #7b4b2714;
+  text-align:center;
+  font-size:19px;
+  line-height:1.5;
+  transition:opacity .8s ease,transform .8s ease;
 }
-
-.signature {
-    margin-top: 30px;
-    font-family: 'Great Vibes', cursive;
-    font-size: 34px;
-    text-align: right;
-    color: #783b43;
+.mini-note.show{opacity:1;transform:translateY(0)}
+.mini-note span{display:block;color:#9c5360;font-size:22px;margin-bottom:4px}
+.signature{
+  margin-top:35px;
+  text-align:right;
+  font-family:'Great Vibes',cursive;
+  font-size:38px;
+  color:#853e4b;
 }
-
-/* ROLLED ENDS */
-
-.roll {
-    position: absolute;
-    left: -9px;
-    right: -9px;
-    top: 0;
-    height: 110px;
-    border-radius: 50%;
-    background: linear-gradient(
-        to bottom,
-        #9c7144,
-        #e4c38e,
-        #f5dfb3,
-        #a77b4b
-    );
-    box-shadow: 0 8px 18px #0007;
-    z-index: 5;
-    transition: opacity 1.3s ease, transform 1.5s ease;
-    pointer-events: none;
+.closing{
+  text-align:center;
+  margin-top:25px;
+  color:#7b3d45;
+  font-size:20px;
+  font-style:italic;
 }
-
-.roll::before,
-.roll::after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 18px;
-    border-radius: 50%;
-    left: 0;
-    background: linear-gradient(#a77b4b, #f0d5a2, #a77b4b);
+.roll{
+  position:absolute;
+  z-index:5;
+  left:-8px;right:-8px;top:0;
+  height:112px;
+  border-radius:50%;
+  pointer-events:none;
+  background:linear-gradient(to bottom,#a57949,#e8ca96 35%,#f4dfb7 65%,#a77b4b);
+  box-shadow:0 9px 20px #0006;
+  transition:opacity 1.2s ease,transform 1.6s ease;
 }
-
-.roll::before { top: 0; }
-.roll::after { bottom: 0; }
-
-/* RIBBON */
-
-.ribbon {
-    position: absolute;
-    z-index: 10;
-    width: 55px;
-    height: 145px;
-    top: -15px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: linear-gradient(90deg, #7a102d, #d64a64, #80132e);
-    box-shadow: 0 3px 12px #0005;
-    transition: transform 1.4s ease, opacity 1s ease;
+.roll:before,.roll:after{
+  content:"";position:absolute;left:0;width:100%;height:17px;
+  border-radius:50%;
+  background:linear-gradient(#9c7044,#f1d6a4,#a77a4a);
 }
-
-.ribbon::before,
-.ribbon::after {
-    content: "";
-    position: absolute;
-    top: 50px;
-    width: 38px;
-    height: 38px;
-    border: 8px solid #d64a64;
-    border-radius: 50% 50% 5px 50%;
+.roll:before{top:0}.roll:after{bottom:0}
+.ribbon{
+  position:absolute;
+  z-index:8;
+  width:54px;height:145px;
+  top:-15px;left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,#780e2c,#d64c66,#850e32);
+  box-shadow:0 4px 12px #0005;
+  transition:transform 1.5s ease,opacity 1s ease;
 }
-
-.ribbon::before {
-    left: -30px;
-    transform: rotate(-35deg);
+.ribbon:before,.ribbon:after{
+  content:"";
+  position:absolute;top:48px;
+  width:39px;height:39px;
+  border:8px solid #d64c66;
+  border-radius:50% 50% 5px 50%;
 }
-
-.ribbon::after {
-    right: -30px;
-    transform: rotate(125deg);
+.ribbon:before{left:-30px;transform:rotate(-35deg)}
+.ribbon:after{right:-30px;transform:rotate(125deg)}
+.rose{
+  position:absolute;
+  z-index:12;
+  left:50%;top:-58px;
+  transform:translateX(-50%);
+  font-size:76px;
+  cursor:pointer;
+  filter:drop-shadow(0 8px 8px #0008);
+  transition:transform 1.6s ease,opacity 1s ease;
+  user-select:none;
+  animation:roseGlow 2.2s infinite;
 }
-
-/* ROSE */
-
-.rose {
-    position: absolute;
-    z-index: 20;
-    left: 50%;
-    top: -55px;
-    transform: translateX(-50%);
-    font-size: 76px;
-    cursor: pointer;
-    filter: drop-shadow(0 8px 8px #0007);
-    transition: transform 1.5s ease, opacity 1.2s ease;
-    user-select: none;
+@keyframes roseGlow{
+  50%{filter:drop-shadow(0 8px 18px #ff9eae)}
 }
-
-.rose:hover {
-    transform: translateX(-50%) scale(1.1);
+.stage.open .rose{
+  transform:translate(190px,165px) rotate(65deg) scale(.55);
+  opacity:0;
+  pointer-events:none;
 }
-
-/* OPEN STATE */
-
-.letter-container.open .paper {
-    height: 1050px;
+.stage.open .ribbon{
+  transform:translate(185px,130px) rotate(55deg);
+  opacity:0;
 }
-
-.letter-container.open .letter-content {
-    opacity: 1;
+.stage.open .roll{opacity:0;transform:translateY(-90px)}
+.hint{
+  margin-top:28px;
+  font-size:19px;
+  color:#ffe2d6;
+  animation:pulse 1.8s infinite;
 }
-
-.letter-container.open .roll {
-    opacity: 0;
-    transform: translateY(-80px) scaleX(.9);
+@keyframes pulse{50%{opacity:.4}}
+.music{
+  margin-top:24px;
+  border:1px solid #e7b6a9;
+  border-radius:30px;
+  padding:10px 22px;
+  background:#ffffff0b;
+  color:#ffe9df;
+  font:18px 'Cormorant Garamond',serif;
+  cursor:pointer;
 }
-
-.letter-container.open .ribbon {
-    transform: translate(180px, 150px) rotate(65deg);
-    opacity: 0;
+.music:hover{background:#ffffff20}
+.petal{
+  position:fixed;
+  z-index:30;
+  top:-40px;
+  pointer-events:none;
+  animation:fall linear forwards;
 }
-
-.letter-container.open .rose {
-    transform: translate(180px, 170px) rotate(45deg) scale(.6);
-    opacity: 0;
-    pointer-events: none;
+@keyframes fall{
+  to{transform:translate3d(80px,110vh,0) rotate(700deg);opacity:0}
 }
-
-/* PETALS */
-
-.petal {
-    position: fixed;
-    top: -40px;
-    z-index: 50;
-    pointer-events: none;
-    animation: fall linear forwards;
+.footer{
+  margin-top:45px;
+  color:#d7a99d;
+  font-size:15px;
 }
-
-@keyframes fall {
-    0% {
-        transform: translateY(-30px) rotate(0deg);
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(110vh) rotate(650deg);
-        opacity: 0;
-    }
-}
-
-/* MUSIC BUTTON */
-
-.music-button {
-    margin-top: 30px;
-    border: 1px solid #e8b8a8;
-    border-radius: 30px;
-    background: transparent;
-    color: #ffe5d7;
-    padding: 10px 24px;
-    font-family: inherit;
-    font-size: 17px;
-    cursor: pointer;
-}
-
-.music-button:hover {
-    background: #ffffff18;
-}
-
-.footer {
-    margin-top: 55px;
-    color: #d9a99b;
-    font-size: 15px;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-    .page {
-        padding-top: 35px;
-    }
-
-    .subheading {
-        font-size: 10px;
-        letter-spacing: 3px;
-        margin-bottom: 55px;
-    }
-
-    .letter-container.open .paper {
-        height: 1250px;
-    }
-
-    .letter-content {
-        padding: 45px 22px 35px;
-    }
-
-    #letterText {
-        font-size: 18px;
-        line-height: 1.75;
-    }
-
-    .letter-title {
-        font-size: 36px;
-    }
-
-    .rose {
-        font-size: 68px;
-    }
+@media(max-width:600px){
+  .stage.open .paper{height:4200px}
+  .paper-inner{padding:43px 21px 40px}
+  .stage.open .rose{transform:translate(135px,145px) rotate(65deg) scale(.5)}
+  .stage.open .ribbon{transform:translate(135px,120px) rotate(55deg)}
+  .intro{font-size:17px;margin-bottom:48px}
 }
 </style>
 </head>
 
 <body>
+<main class="page">
 
-<div class="page">
+  <h1>A Letter For My Ashu ❤️</h1>
+  <div class="eyebrow">INTERNATIONAL LETTER WRITING DAY</div>
 
-    <h1 class="heading">A Letter For My Ashu ❤️</h1>
+  <p class="intro">
+    Some feelings deserve more than a message.
+    Some people deserve a letter written from the heart.
+  </p>
 
-    <p class="subheading">
-        INTERNATIONAL LETTER WRITING DAY
-    </p>
+  <section class="stage" id="stage">
+    <div class="paper">
+      <div class="paper-edge top"></div>
+      <div class="paper-inner">
+        <h2 class="letter-heading">My Dearest Ashu...</h2>
+        <div class="date-line">A LETTER WRITTEN WITH LOVE</div>
 
-    <div class="letter-container" id="letterContainer">
+        <div id="letterBody"></div>
 
-        <div class="paper">
+        <h3 class="mini-heading" id="miniHeading" style="display:none">
+          A Few Little Things...
+        </h3>
+        <div class="mini-messages" id="miniMessages"></div>
 
-            <div class="paper-top"></div>
-
-            <div class="letter-content">
-
-                <h2 class="letter-title">My Dearest Ashu...</h2>
-
-                <div id="letterText"></div>
-
-                <div class="signature" id="signature"></div>
-
-            </div>
-
-            <div class="paper-bottom"></div>
-
+        <div class="closing" id="closing" style="display:none">
+          No matter how many words I write, my feelings will always be bigger than this letter. ❤️
         </div>
 
-        <div class="roll"></div>
-
-        <div class="ribbon"></div>
-
-        <div class="rose" id="rose" title="Tap the rose">
-            🌹
-        </div>
-
+        <div class="signature" id="signature"></div>
+      </div>
+      <div class="paper-edge bottom"></div>
     </div>
 
-    <p class="instruction" id="instruction">
-        Tap the rose to open your letter ❤️
-    </p>
+    <div class="roll"></div>
+    <div class="ribbon"></div>
+    <div class="rose" id="rose" aria-label="Open the letter">🌹</div>
+  </section>
 
-    <button class="music-button" id="musicButton">
-        ♫ Play Romantic Music
-    </button>
+  <p class="hint" id="hint">Tap the rose to open your letter ❤️</p>
 
-    <p class="footer">
-        Made with love, only for you. ❤️
-    </p>
+  <button class="music" id="musicButton">♫ Play Romantic Music</button>
 
-</div>
+  <div class="footer">Made with love, only for you. ❤️</div>
+</main>
 
 <script>
-
-/* LETTER MESSAGE */
-
-const paragraphs = [
-
+const longLetter = [
 `Today is International Letter Writing Day.
 
-Aaj ke digital zamane mein letters likhne ka riwaj bohat kam ho gaya hai. Ab log apne jazbaat messages aur calls ke zariye bayan kar dete hain.
+Aaj ke is digital zamane mein letters likhne ka riwaj bohat kam ho gaya hai. Log apne jazbaat messages, calls aur social media ke zariye bayan kar dete hain. Kisi ke paas waqt kam hai, kisi ke paas alfaaz kam hain, aur kisi ne shayad khat likhne ka khoobsurat ehsaas hi bhula diya hai.
 
-Lekin kuch log aise hote hain jin ke liye insaan aaj bhi apne dil ki baat likhna chahta hai.
+Lekin mere khayal mein kuch jazbaat aise hote hain jo sirf ek message mein samaye nahi ja sakte. Kuch log aise hote hain jin ke liye dil chahta hai ke ruk kar kuch likha jaye, har lafz ko mehsoos kiya jaye aur apne dil ki baat un tak pohanchayi jaye.
 
-Aur meri zindagi mein tumse zyada khaas koi nahi.
-
-Is liye aaj main tumhein ek digital khat de raha hoon. Shayad yeh kagaz par nahi likha gaya, lekin is mein likha har lafz mere dil se nikla hai.`,
+Aur meri zindagi mein tumse zyada khaas koi nahi. Isi liye aaj is khaas din par main tumhein yeh digital khat de raha hoon. Yeh kagaz par nahi likha gaya, magar is ka har lafz mere dil se nikla hai.`,
 
 `Meri Jan-e-Jahan,
 
-Kabhi kabhi sochta hoon ke kuch log hamari zindagi mein aate hain aur phir dheere dheere hamari zindagi ka sab se khoobsurat hissa ban jaate hain.
+Kabhi kabhi Allah Ta'ala kuch logon ko hamari zindagi mein ek khoobsurat tohfay ki tarah bhej deta hai. Unki mojoodgi se aam se din bhi khaas lagne lagte hain. Unki ek muskurahat dil ka bojh halka kar deti hai aur unki choti si baat bhi chehre par muskurahat le aati hai.
 
-Tum mere liye unhi logon mein se ho.
+Tum mere liye aisi hi ek khoobsurat mojoodgi ho. Main shayad har baar tumhein bata na sakoon ke tum mere liye kitni ahmiyat rakhti ho, lekin iska matlab yeh nahi ke tumhari qadar kam hai.
 
-Tumhari muskurahat, tumhari baatein, tumhara andaaz aur tumhari choti choti khushiyan mere liye bohat ahmiyat rakhti hain.
-
-Tum sirf meri pasand nahi, tum meri duaon ka ek khoobsurat hissa ho.`,
+Tumhari khushi mere liye ahmiyat rakhti hai. Tumhare khwab, tumhari mehnat, tumhari kamyabi aur tumhari muskurahat mere liye khaas hain. Main chahta hoon ke tum zindagi ke har us maqam tak pohancho jahan pohanchne ka tumne kabhi khwab dekha ho.`,
 
 `Mera Sakoon-e-Qalb,
 
-Ho sakta hai main har baar apne jazbaat ko alfaaz mein bayan na kar sakoon. Ho sakta hai kabhi meri baatein adhoori reh jaati hon.
+Main yeh nahi kehta ke zindagi hamesha aasaan hogi. Kabhi din mushkil honge, kabhi thakan hogi, kabhi kuch baatein dil ko udaas kar dengi. Lekin meri dua hai ke tum kabhi apni qeemat ko na bhoolna.
 
-Lekin ek baat hamesha yaad rakhna: tum mere liye bohat qeemti ho.
+Tum kisi ek din ki pareshani, kisi ek ghalti ya kisi ek mushkil se define nahi hoti. Tum apni jagah bohat qeemti ho. Apne aap par yaqeen rakhna, apne khwabon ke liye mehnat karna aur apni muskurahat ko kabhi duniya ki pareshaniyon ke hawalay mat karna.
 
-Main chahta hoon ke tum apni zindagi mein har woh khushi hasil karo jis ki tum khwahish rakhti ho.
+Agar kabhi main apne jazbaat theek se bayan na kar paoon, to meri khamoshi ko beparwahi mat samajhna. Kuch ehsaas alfaaz se zyada gehre hote hain.`,
 
-Tumhare chehre ki muskurahat kabhi kam na ho aur tumhare khwab hamesha poore hon.`,
+`Ashu, main Allah Ta'ala se tumhare liye bohat si duaein karta hoon.
 
-`Main Allah Ta'ala se dua karta hoon ke Woh tumhein hamesha apni hifazat mein rakhe.
+Allah tumhein sehat aur lambi, khair wali zindagi ata farmaye. Tumhare ilm mein izafa kare, tumhari mehnat ko kamyabi de, tumhare har jaiz khwab ko poora farmaye. Tumhein izzat, sukoon, khushi aur har qadam par asaniyan naseeb hon.
 
-Tumhein ilm, kamyabi, sehat, izzat aur dil ka sukoon ata farmaye.
+Allah tumhein buri nazar, pareshani aur har us cheez se mehfooz rakhe jo tumhare dil ko takleef de. Tumhare naseeb mein behtareen log, behtareen lamhe aur behtareen khushiyan likhe.
 
-Tumhari zindagi se har pareshani door kare aur tumhare naseeb mein woh sab likhe jo tumhare haq mein behtareen ho.
+Aur jab kabhi tum udaas ho, Allah tumhare dil ko aisa sukoon ata kare jo kisi cheez ka mohtaaj na ho.`,
 
-Aur jab kabhi zindagi mushkil lage, tumhein yaad rahe ke tumhari khushi ki dua karne wala koi zaroor hai.`,
+`Kaash yeh khat sirf ek screen par na hota. Kaash main isay khoobsurati se fold karta, is par tumhara naam likhta, ek rose lagata aur apne haathon se tumhein deta.
 
-`Ashu, yeh khat shayad ek screen par nazar aa raha hai, lekin is ke peeche jo ehsaas hain woh kisi screen ya technology ke mohtaaj nahi.
+Phir tum isay kholti, ek ek lafz par muskurati aur shayad kuch lamhon ke liye mehsoos karti ke kisi ne tumhare liye kitni mohabbat aur tawajjo se yeh sab likha hai.
 
-Kaash main yeh khat tumhein apne haathon se de sakta, aur tumhare chehre par woh muskurahat dekh sakta jo mere liye duniya ki sab se khoobsurat cheez hai.
+Filhaal technology ne kagaz aur lifafay ki jagah le li hai, lekin mere jazbaat ki sachai nahi badli. Yeh chhota sa digital tohfa meri taraf se tumhare liye hai.`,
 
-Filhaal, mere dil ki taraf se yeh chhota sa tohfa qabool kar lena.`,
+`Thank you, Ashu.
 
-`Thank you for being a beautiful part of my life.
+Meri zindagi ka ek khoobsurat hissa banne ke liye, meri baaton ko sunne ke liye, apni masoom si muskurahat se din ko behtar bana dene ke liye.
 
-Hamesha khush rehna, apna khayal rakhna aur apni pyari si muskurahat kabhi mat khona.
+Main chahta hoon ke tum hamesha khush raho, apne maqsad hasil karo aur zindagi ko poori himmat aur umeed ke saath jiyo.
+
+Aaj ke is Letter Writing Day par bas itna kehna hai: tum mere liye khaas ho, bohat khaas.
 
 Happy International Letter Writing Day, Meri Jan-e-Jahan.
 
 I love you, Ashu. ❤️`
-
 ];
 
-const signatureText = "Forever Yours, Saim ❤️";
+const miniMessages = [
+  ["One little truth", "Tumhari muskurahat mere din ka sab se khoobsurat hissa ban sakti hai. ❤️"],
+  ["A little reminder", "Kabhi apni qeemat mat bhoolna. You are precious."],
+  ["My favourite thought", "Duniya mein bohat se khoobsurat lamhe hain, lekin tumhari khushi dekhna un mein se ek hai. 🌷"],
+  ["A small dua", "Allah tumhari har subah ko umeed aur har raat ko sukoon se bhar de. 🤲"],
+  ["Just for you", "Apna khayal rakha karo. Tumhari sehat aur khushi bohat zaroori hai."],
+  ["One promise", "Main hamesha tumhari kamyabi aur khushi ke liye dil se dua karunga. ❤️"],
+  ["And finally...", "Agar mujhe dobara bhi kisi ko apne dil ki baat likhni ho, to main phir tumhein hi likhunga."]
+];
 
-const container = document.getElementById("letterContainer");
+const stage = document.getElementById("stage");
 const rose = document.getElementById("rose");
-const instruction = document.getElementById("instruction");
-const letterText = document.getElementById("letterText");
+const hint = document.getElementById("hint");
+const letterBody = document.getElementById("letterBody");
+const miniMessagesBox = document.getElementById("miniMessages");
+const miniHeading = document.getElementById("miniHeading");
+const closing = document.getElementById("closing");
 const signature = document.getElementById("signature");
 
 let opened = false;
-let musicStarted = false;
-
-/* ROSE CLICK */
-
-rose.addEventListener("click", () => {
-
-    if (opened) return;
-
-    opened = true;
-
-    container.classList.add("open");
-
-    instruction.style.display = "none";
-
-    createPetals();
-
-    startMusic();
-
-    setTimeout(() => {
-        typeLetter();
-    }, 1800);
-
-});
-
-/* TYPEWRITER */
-
-async function typeLetter() {
-
-    for (let p = 0; p < paragraphs.length; p++) {
-
-        const paragraph = document.createElement("p");
-
-        paragraph.style.marginBottom = "24px";
-
-        letterText.appendChild(paragraph);
-
-        const text = paragraphs[p];
-
-        for (let i = 0; i < text.length; i++) {
-
-            paragraph.textContent += text[i];
-
-            await new Promise(resolve => setTimeout(resolve, 24));
-
-        }
-
-        await new Promise(resolve => setTimeout(resolve, 700));
-
-    }
-
-    signature.textContent = signatureText;
-
-}
-
-/* FALLING PETALS */
-
-function createPetals() {
-
-    const symbols = ["🌸", "🌹", "🌺", "💗"];
-
-    setInterval(() => {
-
-        const petal = document.createElement("div");
-
-        petal.className = "petal";
-
-        petal.textContent =
-            symbols[Math.floor(Math.random() * symbols.length)];
-
-        petal.style.left = Math.random() * 100 + "vw";
-
-        petal.style.fontSize = (15 + Math.random() * 20) + "px";
-
-        const duration = 5 + Math.random() * 6;
-
-        petal.style.animationDuration = duration + "s";
-
-        document.body.appendChild(petal);
-
-        setTimeout(() => {
-            petal.remove();
-        }, duration * 1000);
-
-    }, 350);
-
-}
-
-/* SOFT ROMANTIC INSTRUMENTAL MUSIC */
-
-let audioContext;
-let masterGain;
-let musicTimer;
+let musicOn = false;
+let audioContext = null;
+let musicInterval = null;
 let noteIndex = 0;
 
-const melody = [
-    261.63, 329.63, 392.00, 329.63,
-    293.66, 349.23, 440.00, 349.23,
-    261.63, 329.63, 392.00, 523.25,
-    440.00, 392.00, 329.63, 293.66
+const notes = [
+  261.63,329.63,392.00,329.63,
+  293.66,349.23,440.00,349.23,
+  261.63,329.63,392.00,523.25,
+  440.00,392.00,329.63,293.66
 ];
 
-function playNote(frequency, duration) {
-
-    if (!audioContext || !masterGain) return;
-
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
-
-    gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-
-    gain.gain.linearRampToValueAtTime(
-        0.045,
-        audioContext.currentTime + 0.3
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        audioContext.currentTime + duration
-    );
-
-    oscillator.connect(gain);
-    gain.connect(masterGain);
-
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime + duration);
+function wait(ms){
+  return new Promise(resolve => setTimeout(resolve,ms));
 }
 
-function startMusic() {
-
-    if (musicStarted) return;
-
-    musicStarted = true;
-
-    try {
-
-        audioContext = new (
-            window.AudioContext || window.webkitAudioContext
-        )();
-
-        masterGain = audioContext.createGain();
-
-        masterGain.gain.value = 0.6;
-
-        masterGain.connect(audioContext.destination);
-
-        audioContext.resume();
-
-        musicTimer = setInterval(() => {
-
-            playNote(melody[noteIndex], 2.2);
-
-            noteIndex = (noteIndex + 1) % melody.length;
-
-        }, 700);
-
-        document.getElementById("musicButton").textContent =
-            "♫ Romantic Music Playing";
-
-    } catch (error) {
-
-        console.log("Music could not start:", error);
-
-    }
-
+async function typeText(element,text,speed=17){
+  for(const character of text){
+    element.textContent += character;
+    await wait(speed);
+  }
 }
 
-/* MUSIC BUTTON */
+async function writeLetter(){
+  for(const text of longLetter){
+    const paragraph = document.createElement("p");
+    paragraph.className = "paragraph";
+    letterBody.appendChild(paragraph);
+    await typeText(paragraph,text,14);
+    await wait(650);
+  }
 
-document.getElementById("musicButton").addEventListener("click", () => {
+  miniHeading.style.display = "block";
+  await wait(700);
 
-    if (!musicStarted) {
+  for(const item of miniMessages){
+    const note = document.createElement("div");
+    note.className = "mini-note";
 
-        startMusic();
+    const heading = document.createElement("span");
+    heading.textContent = item[0];
 
-    } else if (audioContext) {
+    const message = document.createElement("div");
+    message.textContent = item[1];
 
-        if (audioContext.state === "running") {
+    note.appendChild(heading);
+    note.appendChild(message);
+    miniMessagesBox.appendChild(note);
 
-            audioContext.suspend();
+    await wait(250);
+    note.classList.add("show");
+    await wait(1100);
+  }
 
-            document.getElementById("musicButton").textContent =
-                "♫ Resume Romantic Music";
+  closing.style.display = "block";
+  signature.textContent = "Forever Yours, Saim ❤️";
+}
 
-        } else {
+rose.addEventListener("click",async()=>{
+  if(opened) return;
+  opened = true;
+  stage.classList.add("open");
+  hint.style.display = "none";
+  createPetals();
+  startMusic();
 
-            audioContext.resume();
-
-            document.getElementById("musicButton").textContent =
-                "♫ Romantic Music Playing";
-
-        }
-
-    }
-
+  await wait(2200);
+  writeLetter();
 });
 
-</script>
+function createPetals(){
+  const flowers = ["🌸","🌹","🌺","💗"];
+  setInterval(()=>{
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.textContent = flowers[Math.floor(Math.random()*flowers.length)];
+    petal.style.left = Math.random()*100+"vw";
+    petal.style.fontSize = (15+Math.random()*18)+"px";
+    const duration = 5+Math.random()*5;
+    petal.style.animationDuration = duration+"s";
+    document.body.appendChild(petal);
+    setTimeout(()=>petal.remove(),duration*1000);
+  },450);
+}
 
+function playNote(frequency){
+  if(!audioContext) return;
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = frequency;
+  gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+  gain.gain.linearRampToValueAtTime(0.035,audioContext.currentTime+0.25);
+  gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+2.1);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime+2.2);
+}
+
+function startMusic(){
+  if(musicOn) return;
+  musicOn = true;
+
+  try{
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    audioContext.resume();
+
+    musicInterval = setInterval(()=>{
+      playNote(notes[noteIndex]);
+      noteIndex = (noteIndex+1)%notes.length;
+    },650);
+
+    document.getElementById("musicButton").textContent = "♫ Romantic Music Playing";
+  }catch(error){
+    console.log("Audio unavailable",error);
+  }
+}
+
+document.getElementById("musicButton").addEventListener("click",()=>{
+  if(!musicOn){
+    startMusic();
+    return;
+  }
+
+  if(audioContext.state==="running"){
+    audioContext.suspend();
+    document.getElementById("musicButton").textContent = "♫ Resume Romantic Music";
+  }else{
+    audioContext.resume();
+    document.getElementById("musicButton").textContent = "♫ Romantic Music Playing";
+  }
+});
+</script>
 </body>
 </html>
+
