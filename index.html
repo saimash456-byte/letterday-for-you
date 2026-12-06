@@ -6,510 +6,827 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Letter For My Ashu ❤️</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
-
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  min-height:100vh;
-  overflow-x:hidden;
-  background:radial-gradient(ellipse at top,#713747 0%,#3b1424 55%,#190912 100%);
-  color:#fff1e8;
-  font-family:'Cormorant Garamond',serif;
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-.page{
-  min-height:100vh;
-  padding:38px 14px 70px;
-  display:flex;
-  align-items:center;
-  flex-direction:column;
-  text-align:center;
+
+body {
+    background: radial-gradient(circle, #633747, #24131d);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #fff0df;
+    font-family: 'Cormorant Garamond', serif;
 }
-h1{
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(42px,8vw,72px);
-  color:#ffe3d6;
-  text-shadow:0 5px 20px #0008;
+
+.scene {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 25px 15px;
+    position: relative;
+    overflow: hidden;
 }
-.eyebrow{
-  margin-top:8px;
-  font-size:12px;
-  letter-spacing:4px;
-  color:#e9b9a9;
+
+.heading {
+    text-align: center;
+    margin-bottom: 65px;
+    z-index: 2;
 }
-.intro{
-  max-width:470px;
-  margin:20px auto 45px;
-  color:#f4d9ce;
-  font-size:18px;
-  line-height:1.5;
+
+.heading h1 {
+    font-size: clamp(35px, 7vw, 58px);
+    font-weight: 400;
 }
-.stage{
-  width:min(92vw,570px);
-  position:relative;
-  margin-top:30px;
-  perspective:1200px;
+
+.heading h1 span {
+    font-family: 'Great Vibes', cursive;
+    color: #e8aeb5;
 }
-.paper{
-  position:relative;
-  height:112px;
-  overflow:hidden;
-  border-radius:8px;
-  color:#503324;
-  text-align:left;
-  background:linear-gradient(110deg,#c9a16c,#f9e9c7 18%,#f2dfb8 78%,#c69b62);
-  box-shadow:0 22px 55px #0009,inset 0 0 35px #9b714533;
-  transition:height 2.8s cubic-bezier(.18,.72,.22,1);
+
+.heading p {
+    margin-top: 12px;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: #e8c7bd;
 }
-.paper:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:
-   radial-gradient(ellipse at 5% 10%,#80552c33,transparent 35%),
-   radial-gradient(ellipse at 95% 90%,#80552c33,transparent 35%);
+
+/* ROLLED LETTER */
+
+.letter-container {
+    position: relative;
+    width: min(85vw, 380px);
+    height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+    z-index: 3;
 }
-.stage.open .paper{height:3500px}
-.paper-edge{
-  position:absolute;
-  z-index:4;
-  left:0;
-  width:100%;
-  height:20px;
-  border-radius:50%;
-  background:linear-gradient(#b88c57,#f0d9ad,#b88c57);
+
+.roll {
+    position: absolute;
+    width: 100%;
+    height: 105px;
+    background: linear-gradient(
+        90deg,
+        #b89468,
+        #fff0d5,
+        #dfc39b,
+        #fff0d5,
+        #b89468
+    );
+    border-radius: 50px;
+    box-shadow: 0 15px 35px #10090d88;
+    transition: height 2s ease, border-radius 2s ease;
+    overflow: hidden;
+    z-index: 2;
 }
-.paper-edge.top{top:-10px}
-.paper-edge.bottom{bottom:-10px}
-.paper-inner{
-  position:relative;
-  z-index:2;
-  padding:48px clamp(20px,6vw,43px) 45px;
-  opacity:0;
-  transition:opacity 1.2s ease 1.4s;
+
+.roll::before,
+.roll::after {
+    content: "";
+    position: absolute;
+    left: -5px;
+    width: 22px;
+    height: 100%;
+    background: linear-gradient(#c6a174, #f5dfba, #b38b60);
+    border-radius: 50%;
 }
-.stage.open .paper-inner{opacity:1}
-.letter-heading{
-  text-align:center;
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(37px,7vw,52px);
-  color:#823d48;
-  margin-bottom:25px;
+
+.roll::after {
+    left: auto;
+    right: -5px;
 }
-.date-line{
-  text-align:center;
-  font-size:13px;
-  letter-spacing:2px;
-  color:#916c4e;
-  margin-bottom:28px;
+
+.letter-content {
+    opacity: 0;
+    position: absolute;
+    width: 100%;
+    min-height: 100%;
+    padding: 35px 25px;
+    background: #f8eddc;
+    color: #513b31;
+    transition: opacity 1s ease 1s;
+    border: 8px solid #e4cfad;
+    box-shadow: 0 15px 45px #120a0e88;
 }
-#letterBody{
-  font-size:clamp(18px,4vw,21px);
-  line-height:1.85;
-  white-space:pre-wrap;
+
+.letter-content h2 {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    color: #874254;
+    font-size: 37px;
+    margin-bottom: 20px;
 }
-.paragraph{margin-bottom:25px}
-.mini-heading{
-  text-align:center;
-  font-family:'Great Vibes',cursive;
-  font-size:38px;
-  color:#873d4b;
-  margin:35px 0 18px;
+
+#typedText {
+    font-size: 20px;
+    line-height: 1.65;
+    white-space: pre-line;
 }
-.mini-messages{
-  display:grid;
-  gap:13px;
-  margin:20px 0 35px;
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    color: #874254;
+    margin-top: 25px;
+    text-align: right;
 }
-.mini-note{
-  opacity:0;
-  transform:translateY(15px);
-  padding:15px 18px;
-  border:1px solid #b88d623f;
-  border-radius:8px;
-  background:#fff7e8a8;
-  box-shadow:0 4px 12px #7b4b2714;
-  text-align:center;
-  font-size:19px;
-  line-height:1.5;
-  transition:opacity .8s ease,transform .8s ease;
+
+/* RIBBON */
+
+.ribbon {
+    position: absolute;
+    height: 100%;
+    width: 35px;
+    background: linear-gradient(90deg, #761c35, #d05a70, #791c36);
+    z-index: 5;
+    box-shadow: 0 0 10px #5a152a66;
+    transition: transform 1s, opacity 1s;
 }
-.mini-note.show{opacity:1;transform:translateY(0)}
-.mini-note span{display:block;color:#9c5360;font-size:22px;margin-bottom:4px}
-.signature{
-  margin-top:35px;
-  text-align:right;
-  font-family:'Great Vibes',cursive;
-  font-size:38px;
-  color:#853e4b;
+
+.ribbon::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 35px;
+    background: #9f2e4b;
+    top: 50%;
+    left: 0;
 }
-.closing{
-  text-align:center;
-  margin-top:25px;
-  color:#7b3d45;
-  font-size:20px;
-  font-style:italic;
+
+/* ROSE */
+
+.rose {
+    position: absolute;
+    z-index: 8;
+    font-size: 72px;
+    cursor: pointer;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 8px 10px #3d1724);
+    transition: transform 1.5s ease, opacity 1s;
+    animation: rosePulse 2s infinite alternate;
 }
-.roll{
-  position:absolute;
-  z-index:5;
-  left:-8px;right:-8px;top:0;
-  height:112px;
-  border-radius:50%;
-  pointer-events:none;
-  background:linear-gradient(to bottom,#a57949,#e8ca96 35%,#f4dfb7 65%,#a77b4b);
-  box-shadow:0 9px 20px #0006;
-  transition:opacity 1.2s ease,transform 1.6s ease;
+
+@keyframes rosePulse {
+    from { filter: drop-shadow(0 3px 5px #8b344c); }
+    to { filter: drop-shadow(0 8px 18px #e89aaa); }
 }
-.roll:before,.roll:after{
-  content:"";position:absolute;left:0;width:100%;height:17px;
-  border-radius:50%;
-  background:linear-gradient(#9c7044,#f1d6a4,#a77a4a);
+
+.tap-text {
+    position: absolute;
+    top: calc(50% + 85px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    text-align: center;
+    font-size: 16px;
+    color: #ffe0dc;
+    letter-spacing: 1px;
+    z-index: 8;
+    animation: blink 1.5s infinite;
 }
-.roll:before{top:0}.roll:after{bottom:0}
-.ribbon{
-  position:absolute;
-  z-index:8;
-  width:54px;height:145px;
-  top:-15px;left:50%;
-  transform:translateX(-50%);
-  background:linear-gradient(90deg,#780e2c,#d64c66,#850e32);
-  box-shadow:0 4px 12px #0005;
-  transition:transform 1.5s ease,opacity 1s ease;
+
+@keyframes blink {
+    50% { opacity: .45; }
 }
-.ribbon:before,.ribbon:after{
-  content:"";
-  position:absolute;top:48px;
-  width:39px;height:39px;
-  border:8px solid #d64c66;
-  border-radius:50% 50% 5px 50%;
+
+/* OPEN ANIMATION */
+
+.letter-container.open .roll {
+    height: 100%;
+    border-radius: 3px;
 }
-.ribbon:before{left:-30px;transform:rotate(-35deg)}
-.ribbon:after{right:-30px;transform:rotate(125deg)}
-.rose{
-  position:absolute;
-  z-index:12;
-  left:50%;top:-58px;
-  transform:translateX(-50%);
-  font-size:76px;
-  cursor:pointer;
-  filter:drop-shadow(0 8px 8px #0008);
-  transition:transform 1.6s ease,opacity 1s ease;
-  user-select:none;
-  animation:roseGlow 2.2s infinite;
+
+.letter-container.open .ribbon {
+    transform: translateX(180px) rotate(35deg);
+    opacity: 0;
 }
-@keyframes roseGlow{
-  50%{filter:drop-shadow(0 8px 18px #ff9eae)}
+
+.letter-container.open .rose {
+    transform: translate(160px, -130px) rotate(35deg) scale(.7);
+    opacity: 0;
 }
-.stage.open .rose{
-  transform:translate(190px,165px) rotate(65deg) scale(.55);
-  opacity:0;
-  pointer-events:none;
+
+.letter-container.open .letter-content {
+    opacity: 1;
 }
-.stage.open .ribbon{
-  transform:translate(185px,130px) rotate(55deg);
-  opacity:0;
+
+/* FIX: letter ab poora khulta hai — lamba text cut nahi hota */
+.letter-container.open {
+    height: auto;
+    min-height: 420px;
 }
-.stage.open .roll{opacity:0;transform:translateY(-90px)}
-.hint{
-  margin-top:28px;
-  font-size:19px;
-  color:#ffe2d6;
-  animation:pulse 1.8s infinite;
+
+.letter-container.open .roll {
+    position: relative;
+    height: auto;
+    min-height: 420px;
+    overflow: visible;
 }
-@keyframes pulse{50%{opacity:.4}}
-.music{
-  margin-top:24px;
-  border:1px solid #e7b6a9;
-  border-radius:30px;
-  padding:10px 22px;
-  background:#ffffff0b;
-  color:#ffe9df;
-  font:18px 'Cormorant Garamond',serif;
-  cursor:pointer;
+
+.letter-container.open .letter-content {
+    position: relative;
 }
-.music:hover{background:#ffffff20}
-.petal{
-  position:fixed;
-  z-index:30;
-  top:-40px;
-  pointer-events:none;
-  animation:fall linear forwards;
+
+.letter-container.open .roll::before,
+.letter-container.open .roll::after {
+    display: none;
 }
-@keyframes fall{
-  to{transform:translate3d(80px,110vh,0) rotate(700deg);opacity:0}
+
+.rose:focus-visible {
+    outline: 2px dashed #e8aeb5;
+    outline-offset: 6px;
+    border-radius: 50%;
 }
-.footer{
-  margin-top:45px;
-  color:#d7a99d;
-  font-size:15px;
+
+@media (prefers-reduced-motion: reduce) {
+    .rose, .tap-text, .star, .moon { animation: none !important; }
 }
-@media(max-width:600px){
-  .stage.open .paper{height:4200px}
-  .paper-inner{padding:43px 21px 40px}
-  .stage.open .rose{transform:translate(135px,145px) rotate(65deg) scale(.5)}
-  .stage.open .ribbon{transform:translate(135px,120px) rotate(55deg)}
-  .intro{font-size:17px;margin-bottom:48px}
+
+/* ====== NEW ROMANTIC EXTRAS ====== */
+
+/* Starry night + moon */
+.sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.star { position: absolute; width: 2px; height: 2px; background: #fff3e6; border-radius: 50%; animation: twinkle 3s infinite ease-in-out; }
+@keyframes twinkle { 0%,100% { opacity: .15; } 50% { opacity: 1; box-shadow: 0 0 6px #ffd9e0; } }
+.moon { position: fixed; top: 6vh; right: 7vw; width: 70px; height: 70px; border-radius: 50%; box-shadow: -14px 6px 0 2px #fbe3c8; filter: drop-shadow(0 0 18px #f6c9d3aa); z-index: 0; animation: glow 4s infinite alternate; }
+@keyframes glow { to { filter: drop-shadow(0 0 32px #f6c9d3); } }
+@media (max-width: 600px) { .moon { width: 44px; height: 44px; top: 70px; right: 14px; opacity: .55; } }
+
+.heading h1 span { text-shadow: 0 0 18px #e8aeb588; }
+
+/* Music button */
+.music { position: fixed; top: 16px; left: 16px; z-index: 20; background: #ffffff18; border: 1px solid #e8aeb566; color: #ffe0dc; font: 500 15px 'Cormorant Garamond', serif; padding: 10px 16px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(6px); min-height: 44px; }
+.music.on { background: #e8aeb533; box-shadow: 0 0 14px #e8aeb566; }
+
+/* Skip typing */
+.skip { display: none; margin: 18px auto 0; background: none; border: 1px solid #e8aeb566; color: #e8c7bd; font: 16px 'Cormorant Garamond', serif; padding: 8px 18px; border-radius: 999px; cursor: pointer; z-index: 3; position: relative; min-height: 40px; }
+
+/* Tap hearts */
+.tap-heart { position: fixed; pointer-events: none; z-index: 30; font-size: 22px; animation: floatUp 1.6s ease-out forwards; }
+@keyframes floatUp { to { transform: translate(var(--x), -120px) scale(1.4); opacity: 0; } }
+
+/* Extras section (appears after the letter) */
+.extras { display: none; width: min(92vw, 760px); margin: 70px auto 40px; text-align: center; position: relative; z-index: 3; opacity: 0; transition: opacity 1.5s; }
+.extras.show { display: block; }
+.extras.visible { opacity: 1; }
+.extras h3 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: clamp(34px, 6vw, 48px); color: #e8aeb5; margin-bottom: 6px; }
+.extras .sub { color: #e8c7bd; font-size: 18px; margin-bottom: 26px; }
+
+/* Open-when envelopes */
+.envs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 18px; }
+.env { position: relative; aspect-ratio: 4/3; background: linear-gradient(160deg, #f8eddc, #e8d3b4); border-radius: 6px; cursor: pointer; box-shadow: 0 12px 28px #10090d88; color: #874254; border: 0; font: 600 18px 'Cormorant Garamond', serif; padding: 0 12px; overflow: hidden; transition: transform .3s; }
+.env:hover, .env:focus-visible { transform: translateY(-6px) rotate(-1deg); outline: none; }
+.env::before { content: ""; position: absolute; inset: 0 0 45% 0; background: linear-gradient(160deg, #ecdcc3, #dcc39f); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.env span { position: relative; display: block; margin-top: 38%; }
+.env .seal { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #c2455f, #761c35); color: #ffd9e0; display: grid; place-items: center; font-size: 15px; z-index: 1; }
+
+.env .seal { transition: transform .4s; }
+.env.opened { filter: saturate(.75) brightness(.93); }
+.env.opened .seal { background: radial-gradient(circle at 35% 35%, #d9a7b2, #9b5d6c); }
+.env.opened::before { transform: translateY(-62%) scaleY(-1); transition: transform .5s; opacity: .7; }
+.env.secret { grid-column: 1 / -1; aspect-ratio: auto; min-height: 140px; background: linear-gradient(160deg, #e8aeb5, #b86a7d); color: #fff5f0; }
+.env.secret::before { background: linear-gradient(160deg, #d8909d, #a85a6d); }
+.env.secret span { margin-top: 78px; font-size: 21px; }
+.env.secret .seal { top: 48px; }
+.env.locked { filter: grayscale(.55) brightness(.75); cursor: not-allowed; }
+.env.secret:not(.locked) { animation: secretGlow 1.6s infinite alternate; }
+@keyframes secretGlow { to { box-shadow: 0 0 34px #e8aeb5, 0 12px 28px #10090d88; } }
+.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@media (max-width: 500px) { .env { font-size: 16px; aspect-ratio: 1 / 1; } .env span { margin-top: 52%; } .env:not(.secret) .seal { top: 36%; } }
+.progress { margin-top: 18px; color: #e8c7bd; font-size: 18px; font-style: italic; }
+
+/* Note popup */
+.note-wrap { position: fixed; inset: 0; background: #12080dcc; display: none; align-items: center; justify-content: center; z-index: 40; padding: 20px; }
+.note-wrap.open { display: flex; }
+.note { background: #f8eddc; color: #513b31; border: 8px solid #e4cfad; max-width: 440px; width: 100%; padding: 30px 26px; text-align: center; box-shadow: 0 20px 50px #000a; animation: pop .5s cubic-bezier(.2,.9,.3,1.3); }
+@keyframes pop { from { transform: scale(.7); opacity: 0; } }
+.note h4 { font-family: 'Great Vibes', cursive; font-weight: 400; color: #874254; font-size: 34px; margin-bottom: 12px; }
+.note p { font-size: 20px; line-height: 1.6; white-space: pre-line; }
+.note button { margin-top: 20px; background: #874254; color: #fff0df; border: 0; padding: 10px 24px; border-radius: 999px; font: 17px 'Cormorant Garamond', serif; cursor: pointer; min-height: 44px; }
+
+/* Question */
+.question { margin-top: 80px; }
+.qbtns { position: relative; height: 120px; margin-top: 10px; }
+.qbtns button { position: absolute; top: 30px; font: 600 20px 'Cormorant Garamond', serif; padding: 12px 30px; border-radius: 999px; border: 0; cursor: pointer; min-height: 48px; transition: left .25s, top .25s; }
+#yes { left: calc(50% - 130px); background: linear-gradient(90deg, #a83a57, #d05a70); color: #fff; box-shadow: 0 0 20px #d05a7088; }
+#no { left: calc(50% + 20px); background: #ffffff22; color: #ffe0dc; }
+.answer { display: none; font-size: 22px; color: #ffe0dc; margin-top: 10px; }
+.answer b { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 44px; color: #e8aeb5; display: block; }
+.reply-text { display: inline-block; margin-top: 16px; font-family: 'Great Vibes', cursive; font-size: 34px; color: #e8aeb5; text-shadow: 0 0 14px #e8aeb566; }
+.end { margin-top: 60px; font-family: 'Great Vibes', cursive; font-size: 30px; color: #e8c7bd; }
+
+/* PETALS */
+
+.petal {
+    position: fixed;
+    top: -40px;
+    pointer-events: none;
+    z-index: 10;
+    font-size: 18px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translate(var(--drift), 110vh) rotate(650deg);
+        opacity: 0;
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:500px) {
+    .heading { margin-bottom: 35px; }
+    .letter-content {
+        padding: 28px 20px;
+    }
+    #typedText {
+        font-size: 18px;
+    }
 }
 </style>
 </head>
 
 <body>
-<main class="page">
 
-  <h1>A Letter For My Ashu ❤️</h1>
-  <div class="eyebrow">INTERNATIONAL LETTER WRITING DAY</div>
+<div class="scene">
 
-  <p class="intro">
-    Some feelings deserve more than a message.
-    Some people deserve a letter written from the heart.
-  </p>
-
-  <section class="stage" id="stage">
-    <div class="paper">
-      <div class="paper-edge top"></div>
-      <div class="paper-inner">
-        <h2 class="letter-heading">My Dearest Ashu...</h2>
-        <div class="date-line">A LETTER WRITTEN WITH LOVE</div>
-
-        <div id="letterBody"></div>
-
-        <h3 class="mini-heading" id="miniHeading" style="display:none">
-          A Few Little Things...
-        </h3>
-        <div class="mini-messages" id="miniMessages"></div>
-
-        <div class="closing" id="closing" style="display:none">
-          No matter how many words I write, my feelings will always be bigger than this letter. ❤️
-        </div>
-
-        <div class="signature" id="signature"></div>
-      </div>
-      <div class="paper-edge bottom"></div>
+    <div class="heading">
+        <h1>A Letter For <span>My Ashu</span> ❤️</h1>
+        <p>INTERNATIONAL LETTER WRITING DAY</p>
     </div>
 
-    <div class="roll"></div>
-    <div class="ribbon"></div>
-    <div class="rose" id="rose" aria-label="Open the letter">🌹</div>
-  </section>
+    <div class="letter-container" id="letter">
 
-  <p class="hint" id="hint">Tap the rose to open your letter ❤️</p>
+        <div class="roll">
 
-  <button class="music" id="musicButton">♫ Play Romantic Music</button>
+            <div class="letter-content">
 
-  <div class="footer">Made with love, only for you. ❤️</div>
-</main>
+                <h2>My Dearest Ashu...</h2>
+
+                <div id="typedText"></div>
+
+                <div class="signature" id="signature"></div>
+
+            </div>
+
+        </div>
+
+        <div class="ribbon"></div>
+
+        <div class="rose" id="rose" role="button" tabindex="0" aria-label="Open the letter">🌹</div>
+
+        <div class="tap-text" id="tapText">
+            Touch the rose to open your letter ❤️
+        </div>
+
+    </div>
+
+    <button class="skip" id="skip">Poora letter abhi parhein ✨</button>
+
+    <!-- NEW: extras appear after the letter finishes -->
+    <section class="extras" id="extras">
+
+        <h3>Open when…</h3>
+        <p class="sub">Tumhare liye kuch chhote chhote khat — jab bhi zaroorat ho, khol lena 💌</p>
+        <div class="envs" id="envs"></div>
+
+        <div class="question">
+            <h3>Ek sawal, Ashu…</h3>
+            <p class="sub">Kya tum bhi mujhse utna hi pyar karti ho? 🥺</p>
+            <div class="qbtns">
+                <button id="yes">Haan ❤️</button>
+                <button id="no">Nahi</button>
+            </div>
+            <div class="answer" id="answer">
+                <b>Mujhe pata tha ❤️</b>
+                Ab ek chhota sa jawab bhi likh do na…<br>
+                <span class="reply-text">Messenger par jawab de do 💌</span>
+            </div>
+        </div>
+
+        <p class="end">Hamesha tumhara… ❤️</p>
+    </section>
+
+</div>
+
+<div class="sky" id="sky"><div class="moon"></div></div>
+<button class="music" id="music" aria-pressed="false">🎵 Music</button>
+
+<div class="note-wrap" id="noteWrap" role="dialog" aria-modal="true">
+    <div class="note">
+        <h4 id="noteTitle"></h4>
+        <p id="noteText"></p>
+        <button id="noteClose">Band karo ❤️</button>
+    </div>
+</div>
 
 <script>
-const longLetter = [
+
+/* LETTER CONTENT */
+
+const paragraphs = [
+
 `Today is International Letter Writing Day.
 
-Aaj ke is digital zamane mein letters likhne ka riwaj bohat kam ho gaya hai. Log apne jazbaat messages, calls aur social media ke zariye bayan kar dete hain. Kisi ke paas waqt kam hai, kisi ke paas alfaaz kam hain, aur kisi ne shayad khat likhne ka khoobsurat ehsaas hi bhula diya hai.
+Aaj ke digital zamane mein letters likhne ka riwaj kahin kho sa gaya hai. Ab log apni feelings messages mein express kar dete hain, lekin letters likhna bohat kam ho gaya hai.
 
-Lekin mere khayal mein kuch jazbaat aise hote hain jo sirf ek message mein samaye nahi ja sakte. Kuch log aise hote hain jin ke liye dil chahta hai ke ruk kar kuch likha jaye, har lafz ko mehsoos kiya jaye aur apne dil ki baat un tak pohanchayi jaye.
+Magar maine suna hai ke letters ab bhi likhe jaate hain... sirf un logon ke liye jo dil ke bohat qareeb hote hain.
 
-Aur meri zindagi mein tumse zyada khaas koi nahi. Isi liye aaj is khaas din par main tumhein yeh digital khat de raha hoon. Yeh kagaz par nahi likha gaya, magar is ka har lafz mere dil se nikla hai.`,
+Aur tumse zyada pyara mere liye koi nahi.
 
-`Meri Jan-e-Jahan,
+Isliye socha ke tumhein bhi ek letter likhun. Bas farq itna hai ke mera ye khat kagaz par nahi, digital duniya mein tum tak pohanch raha hai.`,
 
-Kabhi kabhi Allah Ta'ala kuch logon ko hamari zindagi mein ek khoobsurat tohfay ki tarah bhej deta hai. Unki mojoodgi se aam se din bhi khaas lagne lagte hain. Unki ek muskurahat dil ka bojh halka kar deti hai aur unki choti si baat bhi chehre par muskurahat le aati hai.
+`My Ashu,
 
-Tum mere liye aisi hi ek khoobsurat mojoodgi ho. Main shayad har baar tumhein bata na sakoon ke tum mere liye kitni ahmiyat rakhti ho, lekin iska matlab yeh nahi ke tumhari qadar kam hai.
+Kabhi kabhi sochta hoon ke kisi insaan ko apni zindagi mein khaas kehne ke liye kitne alfaaz chahiye hote hain?
 
-Tumhari khushi mere liye ahmiyat rakhti hai. Tumhare khwab, tumhari mehnat, tumhari kamyabi aur tumhari muskurahat mere liye khaas hain. Main chahta hoon ke tum zindagi ke har us maqam tak pohancho jahan pohanchne ka tumne kabhi khwab dekha ho.`,
+Shayad hazaaron bhi kam par jaate hain.
 
-`Mera Sakoon-e-Qalb,
+Tum meri Jan-e-Jahan ho, mera Sakoon-e-Qalb ho. Tumhara khayal bhi kabhi kabhi mere din ki saari thakan door kar deta hai.
 
-Main yeh nahi kehta ke zindagi hamesha aasaan hogi. Kabhi din mushkil honge, kabhi thakan hogi, kabhi kuch baatein dil ko udaas kar dengi. Lekin meri dua hai ke tum kabhi apni qeemat ko na bhoolna.
+Tumhari muskurahat mere liye bohat qeemti hai.`,
 
-Tum kisi ek din ki pareshani, kisi ek ghalti ya kisi ek mushkil se define nahi hoti. Tum apni jagah bohat qeemti ho. Apne aap par yaqeen rakhna, apne khwabon ke liye mehnat karna aur apni muskurahat ko kabhi duniya ki pareshaniyon ke hawalay mat karna.
+`Main nahi jaanta ke main hamesha apni feelings ko perfect words mein express kar paunga ya nahi.
 
-Agar kabhi main apne jazbaat theek se bayan na kar paoon, to meri khamoshi ko beparwahi mat samajhna. Kuch ehsaas alfaaz se zyada gehre hote hain.`,
+Lekin itna zaroor jaanta hoon ke tum mere liye bohat special ho.
 
-`Ashu, main Allah Ta'ala se tumhare liye bohat si duaein karta hoon.
+Main chahta hoon ke tumhari zindagi mein khushiyan hon, tumhare har khwab ko haqeeqat banne ka mauqa mile aur tumhari aankhon mein kabhi mayoosi na aaye.`,
 
-Allah tumhein sehat aur lambi, khair wali zindagi ata farmaye. Tumhare ilm mein izafa kare, tumhari mehnat ko kamyabi de, tumhare har jaiz khwab ko poora farmaye. Tumhein izzat, sukoon, khushi aur har qadam par asaniyan naseeb hon.
+`Ashu, main Allah se dua karta hoon ke woh tumhari hifazat farmaye, tumhare ilm mein barkat de, tumhein kamyabi ata kare aur tumhare dil ko hamesha sukoon de.
 
-Allah tumhein buri nazar, pareshani aur har us cheez se mehfooz rakhe jo tumhare dil ko takleef de. Tumhare naseeb mein behtareen log, behtareen lamhe aur behtareen khushiyan likhe.
+Tumhari har mushkil aasaan ho aur tumhari zindagi khoobsurat lamhon se bhar jaye.
 
-Aur jab kabhi tum udaas ho, Allah tumhare dil ko aisa sukoon ata kare jo kisi cheez ka mohtaaj na ho.`,
+Aur jab kabhi tum udaas ho, toh yaad rakhna ke koi hai jo tumhari muskurahat ke liye dil se dua karta hai.`,
 
-`Kaash yeh khat sirf ek screen par na hota. Kaash main isay khoobsurati se fold karta, is par tumhara naam likhta, ek rose lagata aur apne haathon se tumhein deta.
+`Aaj ka ye letter sirf ek website nahi hai.
 
-Phir tum isay kholti, ek ek lafz par muskurati aur shayad kuch lamhon ke liye mehsoos karti ke kisi ne tumhare liye kitni mohabbat aur tawajjo se yeh sab likha hai.
+Ye meri taraf se ek chhoti si koshish hai ke tumhein ehsaas dila sakun ke tum mere liye kitni important ho.
 
-Filhaal technology ne kagaz aur lifafay ki jagah le li hai, lekin mere jazbaat ki sachai nahi badli. Yeh chhota sa digital tohfa meri taraf se tumhare liye hai.`,
+Kaash main ye khat tumhare haathon mein deta, tumhare saamne baith kar tumhein ise parhte dekhta aur tumhari muskurahat mehsoos karta.
 
-`Thank you, Ashu.
+Filhaal ye digital letter hi sahi, magar is mein likhe jazbaat bilkul asli hain.`,
 
-Meri zindagi ka ek khoobsurat hissa banne ke liye, meri baaton ko sunne ke liye, apni masoom si muskurahat se din ko behtar bana dene ke liye.
+`Thank you for being a beautiful part of my life.
 
-Main chahta hoon ke tum hamesha khush raho, apne maqsad hasil karo aur zindagi ko poori himmat aur umeed ke saath jiyo.
+Hamesha khush rehna, apna khayal rakhna aur apni pyari si smile kabhi mat khona.
 
-Aaj ke is Letter Writing Day par bas itna kehna hai: tum mere liye khaas ho, bohat khaas.
-
-Happy International Letter Writing Day, Meri Jan-e-Jahan.
+Happy International Letter Writing Day, My Princess.
 
 I love you, Ashu. ❤️`
+
 ];
 
-const miniMessages = [
-  ["One little truth", "Tumhari muskurahat mere din ka sab se khoobsurat hissa ban sakti hai. ❤️"],
-  ["A little reminder", "Kabhi apni qeemat mat bhoolna. You are precious."],
-  ["My favourite thought", "Duniya mein bohat se khoobsurat lamhe hain, lekin tumhari khushi dekhna un mein se ek hai. 🌷"],
-  ["A small dua", "Allah tumhari har subah ko umeed aur har raat ko sukoon se bhar de. 🤲"],
-  ["Just for you", "Apna khayal rakha karo. Tumhari sehat aur khushi bohat zaroori hai."],
-  ["One promise", "Main hamesha tumhari kamyabi aur khushi ke liye dil se dua karunga. ❤️"],
-  ["And finally...", "Agar mujhe dobara bhi kisi ko apne dil ki baat likhni ho, to main phir tumhein hi likhunga."]
-];
 
-const stage = document.getElementById("stage");
+/* ROSE CLICK */
+
 const rose = document.getElementById("rose");
-const hint = document.getElementById("hint");
-const letterBody = document.getElementById("letterBody");
-const miniMessagesBox = document.getElementById("miniMessages");
-const miniHeading = document.getElementById("miniHeading");
-const closing = document.getElementById("closing");
-const signature = document.getElementById("signature");
+const letter = document.getElementById("letter");
+const tapText = document.getElementById("tapText");
 
 let opened = false;
-let musicOn = false;
-let audioContext = null;
-let musicInterval = null;
-let noteIndex = 0;
+
+rose.addEventListener("keydown", (e) => {
+    if(e.key === "Enter" || e.key === " ") { e.preventDefault(); rose.click(); }
+});
+
+rose.addEventListener("click", () => {
+
+    if(opened) return;
+
+    opened = true;
+
+    letter.classList.add("open");
+
+    tapText.style.opacity = "0";
+
+    createPetals();
+
+    startMusic();
+
+    setTimeout(() => {
+        startTyping();
+    }, 2200);
+
+});
+
+
+/* TYPEWRITER */
+
+function startTyping() {
+
+    const box = document.getElementById("typedText");
+
+    let paragraphIndex = 0;
+    let characterIndex = 0;
+    let finished = false;
+
+    const skipBtn = document.getElementById("skip");
+    skipBtn.style.display = "block";
+
+    function finish() {
+        if(finished) return;
+        finished = true;
+        document.getElementById("signature").innerHTML =
+        "Forever Yours,<br>Saim ❤️";
+        skipBtn.style.display = "none";
+        showExtras();
+    }
+
+    skipBtn.onclick = () => {
+        box.innerHTML = "";
+        paragraphs.forEach(t => {
+            const p = document.createElement("p");
+            p.textContent = t;
+            box.appendChild(p);
+        });
+        paragraphIndex = paragraphs.length;
+        finish();
+    };
+
+    function type() {
+
+        if(finished) return;
+
+        if(paragraphIndex >= paragraphs.length) {
+
+            finish();
+
+            return;
+        }
+
+        let paragraph = paragraphs[paragraphIndex];
+
+        if(characterIndex === 0) {
+            box.innerHTML += "<p></p>";
+        }
+
+        let currentParagraph = box.lastElementChild;
+
+        currentParagraph.textContent =
+        paragraph.substring(0, characterIndex + 1);
+
+        characterIndex++;
+
+        if(characterIndex < paragraph.length) {
+
+            setTimeout(type, 28);
+
+        } else {
+
+            paragraphIndex++;
+            characterIndex = 0;
+
+            setTimeout(type, 900);
+
+        }
+
+    }
+
+    type();
+
+}
+
+
+/* FALLING ROSE PETALS */
+
+function createPetals() {
+
+    /* FIX: petals ~18 sec baad band — warna page heavy ho kar hang hone lagta */
+    const petalTimer = setInterval(() => {
+
+        const petal = document.createElement("div");
+
+        petal.className = "petal";
+        petal.innerHTML = Math.random() > .5 ? "🌸" : "🌹";
+
+        petal.style.left = Math.random() * 100 + "vw";
+
+        petal.style.setProperty(
+            "--drift",
+            (Math.random() * 200 - 100) + "px"
+        );
+
+        petal.style.animationDuration =
+        (6 + Math.random() * 6) + "s";
+
+        document.body.appendChild(petal);
+
+        setTimeout(() => {
+            petal.remove();
+        }, 13000);
+
+    }, 450);
+
+    setTimeout(() => clearInterval(petalTimer), 18000);
+
+}
+
+
+/* ====== NEW: STARS ====== */
+
+const sky = document.getElementById("sky");
+for(let i = 0; i < 90; i++) {
+    const s = document.createElement("div");
+    s.className = "star";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.animationDelay = (Math.random() * 3) + "s";
+    if(Math.random() > .85) { s.style.width = s.style.height = "3px"; }
+    sky.appendChild(s);
+}
+
+
+/* ====== NEW: HEARTS ON TAP ====== */
+
+document.addEventListener("pointerdown", (e) => {
+    if(e.target.closest("button, a, .env, .note-wrap")) return;
+    const h = document.createElement("div");
+    h.className = "tap-heart";
+    h.textContent = ["❤️","💕","💖","💗"][Math.floor(Math.random() * 4)];
+    h.style.left = (e.clientX - 11) + "px";
+    h.style.top = (e.clientY - 11) + "px";
+    h.style.setProperty("--x", (Math.random() * 60 - 30) + "px");
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1700);
+});
+
+
+/* ====== NEW: SOFT MUSIC BOX (no file needed) ====== */
+
+const musicBtn = document.getElementById("music");
+let audioCtx = null, musicOn = false, musicTimer = null, step = 0;
+const melody = [659,784,880,784,659,587,523,587,659,659,587,523,587,659,784,659];
+
+function playNote(freq, t) {
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "triangle";
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(t); o.stop(t + 1.5);
+}
+
+function startMusic() {
+    try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        audioCtx.resume();
+    } catch(e) { return; }
+    if(musicOn) return;
+    musicOn = true;
+    musicBtn.classList.add("on");
+    musicBtn.textContent = "🎵 Music on";
+    musicBtn.setAttribute("aria-pressed", "true");
+    musicTimer = setInterval(() => {
+        const t = audioCtx.currentTime + 0.05;
+        playNote(melody[step % melody.length], t);
+        if(step % 4 === 0) playNote(melody[step % melody.length] / 2, t);
+        step++;
+    }, 520);
+}
+
+function stopMusic() {
+    musicOn = false;
+    clearInterval(musicTimer);
+    musicBtn.classList.remove("on");
+    musicBtn.textContent = "🎵 Music";
+    musicBtn.setAttribute("aria-pressed", "false");
+}
+
+musicBtn.addEventListener("click", () => musicOn ? stopMusic() : startMusic());
+
+
+/* ====== NEW: OPEN-WHEN LETTERS ====== */
 
 const notes = [
-  261.63,329.63,392.00,329.63,
-  293.66,349.23,440.00,349.23,
-  261.63,329.63,392.00,523.25,
-  440.00,392.00,329.63,293.66
+    { t: "Open when you miss me", m: "Aankhein band karo aur woh lamha yaad karo jab hum aakhri baar saath hanse the.\n\nMain bhi isi waqt tumhein yaad kar raha hoon.\nDoori sirf raaston ki hai, dilon ki nahi. ❤️" },
+    { t: "Open when you feel sad", m: "Meri Ashu udaas achi nahi lagti.\n\nYaad rakhna, har mushkil waqt guzar jata hai — aur jab tak woh guzre, main har dua mein tumhara naam leta rahunga. 🤲" },
+    { t: "Open when you can't sleep", m: "Khidki se chaand ko dekho…\nShayad main bhi usi waqt usay dekh raha hoon.\n\nSukoon se so jao, Allah tumhari hifazat kare.\nGood night, Jan-e-Jahan. 🌙" },
+    { t: "Open when you need a smile", m: "Tumhari muskurahat duniya ki sab se khoobsurat cheez hai.\n\nTo bas… ab muskura do.\nHaan, aise hi. Perfect. 😊" },
+    { t: "Open when studies stress you out", m: "Ek gehri saans lo… aur ek aur.\n\nTum jitni mehnat karti ho, Allah usay kabhi zaya nahi karega.\nTum kar logi — mujhe tum par poora yaqeen hai. 📚" },
+    { t: "Open when you feel you're not enough", m: "Agar kabhi lage ke tum kaafi nahi ho…\n\nTo yeh yaad rakhna: mere liye tum kaafi se bhi zyada ho.\nBilkul waisi hi, jaisi tum ho. 🌸" },
+    { t: "Open when we're upset with each other", m: "Agar hum naraz hain, to bas itna jaan lo:\nnaraazgi thodi der ki hai, pyar hamesha ka.\n\nMain sorry kehne mein der nahi karunga. 🤍" },
+    { t: "Open when you're happy", m: "Wah! Tumhari khushi meri khushi hai.\n\nIs lamhe ko jee bhar ke jeeyo…\naur mujhe bhi batana — main bhi tumhare saath muskuraunga. ✨" }
 ];
 
-function wait(ms){
-  return new Promise(resolve => setTimeout(resolve,ms));
-}
+const secretNote = { t: "A secret letter 🔐", m: "Tumne saare khat khol liye…\nIska matlab tumne mera har lafz parha.\n\nBas itna kehna tha:\nTum meri sab se khoobsurat dua ho,\naur sab se pyari qubooliyat bhi. ❤️\n\n— Saim" };
 
-async function typeText(element,text,speed=17){
-  for(const character of text){
-    element.textContent += character;
-    await wait(speed);
-  }
-}
+const envs = document.getElementById("envs");
+const openedNotes = new Set();
+const progress = document.createElement("p");
+progress.className = "progress";
+envs.after(progress);
 
-async function writeLetter(){
-  for(const text of longLetter){
-    const paragraph = document.createElement("p");
-    paragraph.className = "paragraph";
-    letterBody.appendChild(paragraph);
-    await typeText(paragraph,text,14);
-    await wait(650);
-  }
-
-  miniHeading.style.display = "block";
-  await wait(700);
-
-  for(const item of miniMessages){
-    const note = document.createElement("div");
-    note.className = "mini-note";
-
-    const heading = document.createElement("span");
-    heading.textContent = item[0];
-
-    const message = document.createElement("div");
-    message.textContent = item[1];
-
-    note.appendChild(heading);
-    note.appendChild(message);
-    miniMessagesBox.appendChild(note);
-
-    await wait(250);
-    note.classList.add("show");
-    await wait(1100);
-  }
-
-  closing.style.display = "block";
-  signature.textContent = "Forever Yours, Saim ❤️";
-}
-
-rose.addEventListener("click",async()=>{
-  if(opened) return;
-  opened = true;
-  stage.classList.add("open");
-  hint.style.display = "none";
-  createPetals();
-  startMusic();
-
-  await wait(2200);
-  writeLetter();
+notes.forEach((n, i) => {
+    const b = document.createElement("button");
+    b.className = "env";
+    b.innerHTML = '<div class="seal">❤</div><span></span>';
+    b.querySelector("span").textContent = n.t;
+    b.addEventListener("click", () => {
+        openNote(n);
+        openedNotes.add(i);
+        b.classList.add("opened");
+        b.querySelector(".seal").textContent = "✓";
+        updateProgress();
+    });
+    envs.appendChild(b);
 });
 
-function createPetals(){
-  const flowers = ["🌸","🌹","🌺","💗"];
-  setInterval(()=>{
-    const petal = document.createElement("div");
-    petal.className = "petal";
-    petal.textContent = flowers[Math.floor(Math.random()*flowers.length)];
-    petal.style.left = Math.random()*100+"vw";
-    petal.style.fontSize = (15+Math.random()*18)+"px";
-    const duration = 5+Math.random()*5;
-    petal.style.animationDuration = duration+"s";
-    document.body.appendChild(petal);
-    setTimeout(()=>petal.remove(),duration*1000);
-  },450);
-}
-
-function playNote(frequency){
-  if(!audioContext) return;
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-
-  oscillator.type = "sine";
-  oscillator.frequency.value = frequency;
-  gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
-  gain.gain.linearRampToValueAtTime(0.035,audioContext.currentTime+0.25);
-  gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+2.1);
-
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
-  oscillator.start();
-  oscillator.stop(audioContext.currentTime+2.2);
-}
-
-function startMusic(){
-  if(musicOn) return;
-  musicOn = true;
-
-  try{
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    audioContext.resume();
-
-    musicInterval = setInterval(()=>{
-      playNote(notes[noteIndex]);
-      noteIndex = (noteIndex+1)%notes.length;
-    },650);
-
-    document.getElementById("musicButton").textContent = "♫ Romantic Music Playing";
-  }catch(error){
-    console.log("Audio unavailable",error);
-  }
-}
-
-document.getElementById("musicButton").addEventListener("click",()=>{
-  if(!musicOn){
-    startMusic();
-    return;
-  }
-
-  if(audioContext.state==="running"){
-    audioContext.suspend();
-    document.getElementById("musicButton").textContent = "♫ Resume Romantic Music";
-  }else{
-    audioContext.resume();
-    document.getElementById("musicButton").textContent = "♫ Romantic Music Playing";
-  }
+const secret = document.createElement("button");
+secret.className = "env secret locked";
+secret.innerHTML = '<div class="seal">🔒</div><span>Ek raaz wala khat…</span>';
+secret.addEventListener("click", () => {
+    if(secret.classList.contains("locked")) {
+        secret.classList.remove("shake"); void secret.offsetWidth; secret.classList.add("shake");
+        return;
+    }
+    openNote(secretNote);
+    createPetals();
 });
+envs.appendChild(secret);
+
+function updateProgress() {
+    const left = notes.length - openedNotes.size;
+    if(left > 0) {
+        progress.textContent = openedNotes.size + " / " + notes.length + " khat khul gaye — " + left + " aur kholo, ek raaz wala khat khulega 🔐";
+    } else {
+        progress.textContent = "Raaz wala khat khul gaya… usay bhi parho ❤️";
+        secret.classList.remove("locked");
+        secret.querySelector(".seal").textContent = "💖";
+        secret.querySelector("span").textContent = "Open me now 💖";
+    }
+}
+updateProgress();
+
+const noteWrap = document.getElementById("noteWrap");
+function openNote(n) {
+    document.getElementById("noteTitle").textContent = n.t;
+    document.getElementById("noteText").textContent = n.m;
+    noteWrap.classList.add("open");
+    document.getElementById("noteClose").focus();
+}
+function closeNote() { noteWrap.classList.remove("open"); }
+document.getElementById("noteClose").addEventListener("click", closeNote);
+noteWrap.addEventListener("click", (e) => { if(e.target === noteWrap) closeNote(); });
+document.addEventListener("keydown", (e) => { if(e.key === "Escape") closeNote(); });
+
+
+/* ====== NEW: SHOW EXTRAS AFTER LETTER ====== */
+
+function showExtras() {
+    const ex = document.getElementById("extras");
+    ex.classList.add("show");
+    setTimeout(() => ex.classList.add("visible"), 50);
+}
+
+
+/* ====== NEW: YES / NO (the "No" button runs away 😄) ====== */
+
+const noBtn = document.getElementById("no");
+const qbox = document.querySelector(".qbtns");
+function runAway(e) {
+    if(e) e.preventDefault();
+    const maxX = qbox.clientWidth - noBtn.offsetWidth;
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * (qbox.clientHeight - noBtn.offsetHeight) + "px";
+}
+noBtn.addEventListener("mouseenter", runAway);
+noBtn.addEventListener("touchstart", runAway, { passive: false });
+noBtn.addEventListener("click", runAway);
+
+document.getElementById("yes").addEventListener("click", (e) => {
+    qbox.style.display = "none";
+    document.getElementById("answer").style.display = "block";
+    for(let i = 0; i < 30; i++) {
+        setTimeout(() => {
+            const h = document.createElement("div");
+            h.className = "tap-heart";
+            h.textContent = "❤️";
+            h.style.left = (innerWidth / 2 + (Math.random() * 300 - 150)) + "px";
+            h.style.top = (innerHeight / 2 + (Math.random() * 200 - 100)) + "px";
+            h.style.setProperty("--x", (Math.random() * 120 - 60) + "px");
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 1700);
+        }, i * 60);
+    }
+    createPetals();
+});
+
 </script>
+
 </body>
 </html>
-
